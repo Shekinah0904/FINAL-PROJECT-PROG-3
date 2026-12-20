@@ -1,0 +1,25 @@
+
+[
+  {
+    "id": 1,
+    "name": "Example Student",
+    "email": "sample@example.com",
+    "address": {
+      "city": "Sample City"
+    },
+    "company": {
+      "name": "Example Organization"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Example Teacher",
+    "email": "teacher@example.com",
+    "address": {
+      "city": "Test City"
+    },
+    "company": {
+      "name": "Sample University"
+    }
+  }
+]
