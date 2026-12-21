@@ -72,3 +72,14 @@ def test_missing_address_is_handled_safely():
     assert len(users) == 1
     assert users[0]["name"] == "Sample User"
     assert users[0]["city"] == "Unknown"
+
+    def test_email_search():
+        users = normalize_users(sample_users)
+
+        results = filter_users(
+            users,
+            search_text="sample@example.com"
+        )
+
+        assert len(results) == 1
+        assert results[0]["name"] == "Example Student"
