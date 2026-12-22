@@ -1,0 +1,17 @@
+Partner A Code-Tracing Answers
+Name: Shekinah Marie A. Bantatua
+
+1. File and function that receives and parses API JSON:
+File: api_client.py
+Function: fetch_users()
+Explanation: It requests the JSONPlaceholder /users endpoint, checks the HTTP status with raise_for_status(), converts the response using response.json(), and verifies the result is a list.
+
+2. File and function that filters the records:
+File: services.py
+Functions: normalize_users() and filter_users()
+Explanation: normalize_users() cleans the raw API records. filter_users() searches names and cities case-insensitively and returns the matching records.
+
+3. File and function that writes output/results.json:
+File: storage.py
+Function: save_json(records, path)
+Explanation: main.py calls save_json() when saving is requested, and save_json() writes the filtered list into output/results.json.
