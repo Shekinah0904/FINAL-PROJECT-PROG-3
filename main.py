@@ -1,4 +1,3 @@
-
 from api_client import fetch_users
 from services import normalize_users, filter_users
 from storage import save_json
@@ -54,25 +53,29 @@ def main():
 
     print(f"\n{len(results)} match(es) found.")
 
-    # 6. Ask whether to save results
-    save_choice = input(
-        "\nSave matches to JSON? (y/n): "
-    ).strip().lower()
+    # 6. Ask whether to save results only if matches exist
+    if results:
+        save_choice = input(
+            "\nSave matches to JSON? (y/n): "
+        ).strip().lower()
 
-    if save_choice == "y":
-        try:
-            saved_path = save_json(results, "output/results.json")
-            print(f"\nSaved {len(results)} match(es) to {saved_path}")
+        if save_choice == "y":
+            try:
+                saved_path = save_json(results, "output/results.json")
+                print(f"\nSaved {len(results)} match(es) to {saved_path}")
 
-        except (OSError, ValueError):
-            print("\nCould not save the results.")
-            print("Please check the output folder and try again.")
+            except (OSError, ValueError):
+                print("\nCould not save the results.")
+                print("Please check the output folder and try again.")
 
-    elif save_choice == "n":
-        print("\nResults were not saved.")
+        elif save_choice == "n":
+            print("\nResults were not saved.")
+
+        else:
+            print("\nInvalid choice. Results were not saved.")
 
     else:
-        print("\nInvalid choice. Results were not saved.")
+        print("\nNo results to save. JSON file was not updated.")
 
     print("\nThank you for using Campus Information Explorer!")
 
