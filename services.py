@@ -36,11 +36,13 @@ def filter_users(users, search_text="", city=""):
     for user in users:
         name = str(user.get("name") or "").casefold()
         user_city = str(user.get("city") or "").casefold()
+        email = str(user.get("email") or "").casefold()
 
         matches_search = (
             not search_text
             or search_text in name
             or search_text in user_city
+            or search_text in email
         )
 
         matches_city = (
