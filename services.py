@@ -1,19 +1,19 @@
-
 def normalize_users(raw_records):
     normalized = []
 
     for record in raw_records:
+        if not isinstance(record, dict):
+            continue
+
         address = record.get("address")
         company = record.get("company")
 
-        # Check if address and company are dictionaries
         if not isinstance(address, dict):
             address = {}
 
         if not isinstance(company, dict):
             company = {}
 
-        # Create a smaller and consistent record
         user = {
             "id": record.get("id"),
             "name": record.get("name") or "Unknown",
@@ -30,14 +30,13 @@ def normalize_users(raw_records):
 def filter_users(users, search_text="", city=""):
     filtered = []
 
-    search_text = search_text.strip().casefold()
-    city = city.strip().casefold()
+    search_text = (search_text or "").strip().casefold()
+    city = (city or "").strip().casefold()
 
     for user in users:
         name = str(user.get("name") or "").casefold()
         user_city = str(user.get("city") or "").casefold()
 
-        # Check name and city search
         matches_search = (
             not search_text
             or search_text in name
@@ -46,7 +45,7 @@ def filter_users(users, search_text="", city=""):
 
         matches_city = (
             not city
-            or city == user_city
+            or city in user_city
         )
 
         if matches_search and matches_city:

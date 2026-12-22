@@ -1,7 +1,9 @@
 [
   {
     "id": 1,
-    "name": "Example Student",
-    "city": "Sample City"
+    "name": "Leanne Graham",
+    "email": "Sincere@april.biz",
+    "city": "Gwenborough",
+    "company": "Romaguera-Crona"
   }
 ]

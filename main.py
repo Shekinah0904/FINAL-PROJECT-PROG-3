@@ -62,9 +62,9 @@ def main():
     if save_choice == "y":
         try:
             saved_path = save_json(results, "output/results.json")
-            print(f"\nSaved to {saved_path}")
+            print(f"\nSaved {len(results)} match(es) to {saved_path}")
 
-        except OSError:
+        except (OSError, ValueError):
             print("\nCould not save the results.")
             print("Please check the output folder and try again.")
 
